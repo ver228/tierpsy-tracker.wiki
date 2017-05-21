@@ -11,6 +11,7 @@ In OSX after running `installation/installation_script.py` there should a double
 
 * Set Parameters
 ![param_example4](https://cloud.githubusercontent.com/assets/8364368/26286358/793a423c-3e5b-11e7-8e8f-f94da9c26ba9.gif)
+![subtr_example4](https://cloud.githubusercontent.com/assets/8364368/26287848/475e64f8-3e7b-11e7-8a1c-d4d94dbbcf59.gif)
 
 * Batch Processing Multiple Files
 It is a GUI for command line tool ProcessMultipleFiles.py.

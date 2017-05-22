@@ -16,8 +16,7 @@ The Multiworm Tracker consists of four steps:
 
 
 2. **Creating worm trajectories:** Uses the code in the `trackWorms` directory to obtain an estimate of the worm trajectories. In the first step (`getWormTrajectories.py`), trajectories are linked by its closest neighbor in a consecutive area. The closest neighbor must have a similar area and be closer than a specified distance, additionally the algorithm filters for large or smaller particles. In a second step, trajectories are joined that have a small time and spatial gap between their end and beginning, as well as similar area. Finally for visualization purposes, a video is created showing a speedup and low resolution version of the masks where trajectories are drawed over time. 
-
- ![trajectories](https://cloud.githubusercontent.com/assets/8364368/8456555/1b7fe600-2004-11e5-9905-59a77187aef5.png)
+![trajectories](https://cloud.githubusercontent.com/assets/8364368/26301795/25eb72ac-3eda-11e7-8a52-99dd6c49bc07.gif)
  
  The main output of the program is a file with the extension '_trajectories.hdf5'. The hdf5 pytables file with a table named `\plate_worms` with the fields *worm_index, worm_index_joined, frame_number, coord_x, coord_y, area, perimeter, box_lenght, box_width, box_orientation, quirkiness, compactness, solidity, intensity_mean, intensity_std, threshold, bounding_box_xmin, bounding_box_xmax, bounding_box_ymin, bounding_box_ymax, segworm_id*.
 Most of these fields are features with a self-explanatory name, here we only elaborate the ones considered requiring clarification.
@@ -44,11 +43,11 @@ Most of these fields are features with a self-explanatory name, here we only ela
 
  In a second part of the code the head and tail are identified by movement. Althought it is hard to determine the head and the tail from the contour, it is possible to assign "blocks" with the same orientation for skeletons in contingous frames, since the head in one skeleton will not suddenly jump to the other side of the worm within a few frames. We can then assign the relative standard deviation (SD) of the angular movement for the first and last part of the segment. If the blocks are large enough the section with the higher SD would be the head.
  
- ![head_tail_identification](https://cloud.githubusercontent.com/assets/8364368/8456652/b80fc1fc-2004-11e5-8d06-e52a58b493ef.png)
+
+
  
  Finally, for visualization purposes movies for each individual worm trajectory are created. In frames where segworm was succesful the skeleton and contours are drawn. In fraws where segworm fail the overlay of the thresholded mask is drawn.
- 
- ![skeleton](https://cloud.githubusercontent.com/assets/8364368/8456643/a99e69c0-2004-11e5-936e-91c0ab1120b0.png)
+ ![skeleton](https://cloud.githubusercontent.com/assets/8364368/26309647/a6b4402e-3ef5-11e7-96cd-4a037ee42868.gif)
 
 4. **Extracting worm features:** Uses the code in `obtainFeatures.py` in the `FeaturesAnalysis` directory, and the movement validation repository. This part is still in progress but basically creates a normalized worm object from the '_skeletons.hdf5' tables, and extract features and mean features using the movement_validation functions. The motion data is stored in a large table with all the worms in it and with with the indexes frame_number and worm_index, where the event data is stored in individual tables for each worm. The seven hundred or so mean features are stored in another table where each worm corresponds to worm index.
 
